@@ -112,7 +112,9 @@ function fillIn(root) {
     const root = t.target.children[0] && t.target.children[0].shadowRoot;
     check('embedded: renders into a shadow root inside the target', !!root);
     check('config fetched by key without credentials', t.calls[0].url === HOST + '/v1/form/config?key=pk_' + 'a'.repeat(48) && t.calls[0].opts.credentials === 'omit');
-    check('org text goes in as text, not markup', find(root, tag('h2'))[0].textContent === CFG.title && !find(root, tag('img')).length);
+    check('org text goes in as text, not markup', find(root, tag('h2'))[0].textContent === CFG.title
+      && !find(root, n => n.tagName === 'img' && n.getAttribute('src') !== 'https://help.customercatalyst.io/favicon.png').length);
+    check('Powered by carries the CustomerCatalyst mark (decorative)', find(root, n => n.tagName === 'img' && n.getAttribute('src') === 'https://help.customercatalyst.io/favicon.png' && n.getAttribute('alt') === '').length === 1);
     check('description shown', !!find(root, byText('p', 'Tell us what happened.')).length);
     check('help line links to the help site', find(root, n => n.tagName === 'a' && n.getAttribute('href') === 'https://help.sightl.com/').length === 1);
     ['Name', 'Email', 'Subject', 'Message', 'Order number', 'Urgency', 'I agree'].forEach(l => check('field ' + l + ' has a real label', !!control(root, l)));

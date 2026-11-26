@@ -62,7 +62,15 @@ function fineLine(parts, cls) {
   parts.filter(Boolean).forEach(function (x, i) { if (i) fine.appendChild(document.createTextNode(' · ')); fine.appendChild(h('span', {}, [x])); });
   return fine;
 }
-function poweredBy() { return link(POWERED, 'Powered by CustomerCatalyst'); }
+// Same mark as the emails' "Sent with CustomerCatalyst" line. Decorative (alt=""), so the text stays the label;
+// a host page whose CSP blocks the image just shows the text.
+var POWERED_LOGO = 'https://help.customercatalyst.io/favicon.png';
+function poweredBy() {
+  return h('a', { href: POWERED, target: '_blank', rel: 'noopener noreferrer' }, [
+    h('img', { src: POWERED_LOGO, alt: '', width: '14', height: '14',
+      style: 'display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px;border:0' }),
+    'Powered by CustomerCatalyst']);
+}
 
 // ── loading ─────────────────────────────────────────────────────────────────
 // Both widgets: a spinner for busy buttons (currentColor, so it sits on the org colour) and

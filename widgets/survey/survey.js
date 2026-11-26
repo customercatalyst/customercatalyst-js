@@ -199,6 +199,6 @@ function unsubscribePage() {
 if (DATA.state === 'invalid') message('This link is not valid', 'Check that you opened the whole link from the email.', false);
 else if (DATA.state !== 'ok') message('Something went wrong', 'Please try again in a moment.', false);
 else if (DATA.mode === 'unsubscribe') unsubscribePage();
-else if (S.answered === true) message('You\'ve already answered — thank you', str(S.thank_you_body), true);
+else if (S.answered === true) message(str(S.thank_you_title) || 'Thank you!', str(S.thank_you_body), true); // same custom screen as right after Submit
 else if (S.open !== true) message('This survey is closed', 'Thank you for your interest.', true);
 else answerPage();
